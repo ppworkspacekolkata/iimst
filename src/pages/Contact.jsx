@@ -1,5 +1,11 @@
 import { Link } from 'react-router-dom'
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Breadcrumb from '../components/Breadcrumb'
+import CTA from '../components/CTA'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const Contact = () => {
     const [formData, setFormData] = useState({
@@ -12,6 +18,10 @@ const Contact = () => {
     const [isSubmitting, setIsSubmitting] = useState(false)
     const [submitStatus, setSubmitStatus] = useState(null)
 
+    const contactInfoRef = useRef(null)
+    const formRef = useRef(null)
+    const faqRef = useRef(null)
+
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value })
     }
@@ -20,7 +30,6 @@ const Contact = () => {
         e.preventDefault()
         setIsSubmitting(true)
 
-        // Simulate form submission
         setTimeout(() => {
             setIsSubmitting(false)
             setSubmitStatus('success')
@@ -30,10 +39,10 @@ const Contact = () => {
     }
 
     const contactInfo = [
-        { icon: 'fas fa-map-marker-alt', title: 'Our Locations', details: ['College Campus: Ghola, Sodepur', 'College Campus: Newtown', 'City Office: Moulali, Kolkata'], color: '#2c7da0' },
-        { icon: 'fas fa-phone-alt', title: 'Call Us', details: ['9874672145 | 8240390821', '9903460558 | 9903489558'], color: '#61a5c2' },
-        { icon: 'fas fa-envelope', title: 'Email Us', details: ['admissions@iimstkolkata.edu.in', 'agpcfoundation@gmail.com'], color: '#0B2B40' },
-        { icon: 'fas fa-clock', title: 'Office Hours', details: ['Monday - Saturday: 10:00 AM - 6:00 PM', 'Sunday: Closed'], color: '#2c7da0' },
+        { icon: 'fas fa-map-marker-alt', title: 'Our Locations', details: ['College Campus: Ghola, Sodepur', 'College Campus: Newtown', 'City Office: Moulali, Kolkata'] },
+        { icon: 'fas fa-phone-alt', title: 'Call Us', details: ['9874672145 | 8240390821', '9903460558 | 9903489558'] },
+        { icon: 'fas fa-envelope', title: 'Email Us', details: ['admissions@iimstkolkata.edu.in', 'agpcfoundation@gmail.com'] },
+        { icon: 'fas fa-clock', title: 'Office Hours', details: ['Monday - Saturday: 10:00 AM - 6:00 PM', 'Sunday: Closed'] },
     ]
 
     const courses = ['MBA', 'BBA', 'BCA', 'PGDM']
@@ -45,36 +54,95 @@ const Contact = () => {
         { q: 'Does IIMST provide hostel facilities?', a: 'Yes, separate hostel facilities are available for boys and girls near the campus.' },
     ]
 
+    // GSAP Animations
+    useEffect(() => {
+        gsap.fromTo('.contact-card',
+            { opacity: 0, y: 40 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                stagger: 0.15,
+                scrollTrigger: {
+                    trigger: contactInfoRef.current,
+                    start: 'top 80%',
+                    end: 'bottom 20%',
+                    toggleActions: 'play none none reverse'
+                }
+            }
+        )
+
+        gsap.fromTo('.form-section',
+            { opacity: 0, x: -40 },
+            {
+                opacity: 1,
+                x: 0,
+                duration: 0.7,
+                scrollTrigger: {
+                    trigger: formRef.current,
+                    start: 'top 80%',
+                    end: 'bottom 20%',
+                    toggleActions: 'play none none reverse'
+                }
+            }
+        )
+        gsap.fromTo('.map-section',
+            { opacity: 0, x: 40 },
+            {
+                opacity: 1,
+                x: 0,
+                duration: 0.7,
+                scrollTrigger: {
+                    trigger: formRef.current,
+                    start: 'top 80%',
+                    end: 'bottom 20%',
+                    toggleActions: 'play none none reverse'
+                }
+            }
+        )
+
+        gsap.fromTo('.faq-card',
+            { opacity: 0, y: 40 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.5,
+                stagger: 0.1,
+                scrollTrigger: {
+                    trigger: faqRef.current,
+                    start: 'top 80%',
+                    end: 'bottom 20%',
+                    toggleActions: 'play none none reverse'
+                }
+            }
+        )
+
+        return () => {
+            ScrollTrigger.getAll().forEach(trigger => trigger.kill())
+        }
+    }, [])
+
     return (
-        <div className="bg-white">
-            {/* Hero Section */}
-            <section className="relative bg-gradient-to-r from-primary to-secondary text-white py-20 overflow-hidden">
-                <div className="absolute inset-0">
-                    <div className="absolute top-20 left-10 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
-                    <div className="absolute bottom-20 right-10 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
-                </div>
-                <div className="container mx-auto px-4 text-center relative z-10">
-                    <div className="inline-flex items-center gap-2 bg-white/20 rounded-full px-4 py-1 mb-6">
-                        <i className="fas fa-envelope text-sm"></i>
-                        <span className="text-sm">We're Here to Help</span>
-                    </div>
-                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 animate-fadeInUp">Contact Us</h1>
-                    <p className="text-lg md:text-xl max-w-2xl mx-auto opacity-90 animate-fadeInUp animation-delay-200">
-                        Get in touch with us for admissions, inquiries, or any assistance
-                    </p>
-                </div>
-            </section>
+        <div className="bg-white overflow-hidden">
+            {/* Hero Section with Breadcrumb */}
+            <Breadcrumb
+                pages={[
+                    { name: 'Contact' }
+                ]}
+                title="Contact Us"
+                subtitle="Get in touch with us for admissions, inquiries, or any assistance"
+            />
 
             {/* Contact Info Cards */}
-            <section className="py-16 bg-white">
+            <section ref={contactInfoRef} className="py-16 bg-white">
                 <div className="container mx-auto px-4">
                     <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                         {contactInfo.map((info, idx) => (
-                            <div key={idx} className="group bg-gray-50 rounded-2xl p-6 text-center hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-                                <div className="w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-110" style={{ backgroundColor: `${info.color}15` }}>
-                                    <i className={`${info.icon} text-2xl`} style={{ color: info.color }}></i>
+                            <div key={idx} className="contact-card glass-card-contact rounded-2xl p-6 text-center transition-all duration-300 hover:-translate-y-1">
+                                <div className="w-16 h-16 mx-auto rounded-full bg-gray-100 flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-110">
+                                    <i className={`${info.icon} text-gray-700 text-2xl`}></i>
                                 </div>
-                                <h3 className="text-lg font-bold text-primary mb-3">{info.title}</h3>
+                                <h3 className="text-lg font-bold text-gray-900 mb-3">{info.title}</h3>
                                 {info.details.map((detail, i) => (
                                     <p key={i} className="text-gray-500 text-sm">{detail}</p>
                                 ))}
@@ -85,19 +153,19 @@ const Contact = () => {
             </section>
 
             {/* Contact Form & Map Section */}
-            <section className="py-20 bg-gray-50">
+            <section ref={formRef} className="py-20 bg-gray-50">
                 <div className="container mx-auto px-4">
                     <div className="grid lg:grid-cols-2 gap-12">
                         {/* Contact Form */}
-                        <div className="bg-white rounded-2xl shadow-lg p-8">
+                        <div className="form-section glass-card-form rounded-2xl p-8">
                             <div className="mb-6">
-                                <span className="text-secondary text-sm font-semibold uppercase tracking-wider">Get in Touch</span>
-                                <h2 className="text-2xl md:text-3xl font-bold text-primary mt-2">Send a Message</h2>
+                                <span className="text-gray-500 text-sm uppercase tracking-wider">Get in Touch</span>
+                                <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mt-2">Send a Message</h2>
                                 <p className="text-gray-500 text-sm mt-2">Fill out the form and we'll get back to you within 24 hours</p>
                             </div>
 
                             {submitStatus === 'success' && (
-                                <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg text-green-700 flex items-center gap-2 animate-fadeIn">
+                                <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg text-green-700 flex items-center gap-2">
                                     <i className="fas fa-check-circle"></i>
                                     <span>Thank you! Your message has been sent successfully.</span>
                                 </div>
@@ -112,7 +180,7 @@ const Contact = () => {
                                         value={formData.name}
                                         onChange={handleChange}
                                         required
-                                        className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-secondary transition-colors"
+                                        className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gray-400 transition-colors"
                                         placeholder="Enter your full name"
                                     />
                                 </div>
@@ -125,7 +193,7 @@ const Contact = () => {
                                             value={formData.email}
                                             onChange={handleChange}
                                             required
-                                            className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-secondary transition-colors"
+                                            className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gray-400 transition-colors"
                                             placeholder="you@example.com"
                                         />
                                     </div>
@@ -137,7 +205,7 @@ const Contact = () => {
                                             value={formData.phone}
                                             onChange={handleChange}
                                             required
-                                            className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-secondary transition-colors"
+                                            className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gray-400 transition-colors"
                                             placeholder="+91 12345 67890"
                                         />
                                     </div>
@@ -148,7 +216,7 @@ const Contact = () => {
                                         name="course"
                                         value={formData.course}
                                         onChange={handleChange}
-                                        className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-secondary transition-colors bg-white"
+                                        className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gray-400 transition-colors bg-white"
                                     >
                                         <option value="">Select a program</option>
                                         {courses.map((course) => (
@@ -164,14 +232,14 @@ const Contact = () => {
                                         value={formData.message}
                                         onChange={handleChange}
                                         required
-                                        className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-secondary transition-colors resize-none"
+                                        className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-gray-400 transition-colors resize-none"
                                         placeholder="Tell us about your query..."
                                     ></textarea>
                                 </div>
                                 <button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className="w-full py-3 bg-gradient-to-r from-secondary to-primary text-white rounded-xl font-semibold hover:shadow-lg transition-all duration-300 disabled:opacity-70 flex items-center justify-center gap-2"
+                                    className="w-full py-3 bg-gray-900 text-white rounded-xl font-semibold hover:bg-gray-800 transition-all duration-300 disabled:opacity-70 flex items-center justify-center gap-2"
                                 >
                                     {isSubmitting ? (
                                         <>
@@ -189,10 +257,9 @@ const Contact = () => {
                         </div>
 
                         {/* Map & Location Info */}
-                        <div className="space-y-6">
-                            <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div className="map-section space-y-6">
+                            <div className="glass-card-map rounded-2xl overflow-hidden">
                                 <div className="h-64 bg-gray-200 relative">
-                                    {/* Google Maps Embed - Replace with actual coordinates */}
                                     <iframe
                                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d235013.748437274!2d88.26493017885065!3d22.675752091538253!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f882db4908b1a9%3A0x6e0b4b8d7a5d9f4c!2sKolkata%2C%20West%20Bengal!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
                                         width="100%"
@@ -204,10 +271,10 @@ const Contact = () => {
                                     ></iframe>
                                 </div>
                                 <div className="p-5">
-                                    <h3 className="font-bold text-primary mb-2">Main Campus Location</h3>
+                                    <h3 className="font-bold text-gray-900 mb-2">Main Campus Location</h3>
                                     <p className="text-gray-500 text-sm">Ghola, Sodepur, Kolkata, West Bengal - 700111</p>
                                     <div className="flex gap-4 mt-3">
-                                        <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" className="text-secondary text-sm hover:underline">
+                                        <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" className="text-gray-600 text-sm hover:text-gray-900 transition">
                                             <i className="fas fa-directions mr-1"></i> Get Directions
                                         </a>
                                     </div>
@@ -215,24 +282,29 @@ const Contact = () => {
                             </div>
 
                             {/* Social Connect */}
-                            <div className="bg-gradient-to-r from-primary to-secondary rounded-2xl p-6 text-white text-center">
-                                <h3 className="text-xl font-bold mb-3">Connect With Us</h3>
-                                <p className="text-white/80 text-sm mb-4">Follow us on social media for updates and news</p>
+                            <div className="glass-card-social rounded-2xl p-6 text-center bg-gradient-to-br from-gray-900 to-gray-800">
+                                <h3 className="text-xl font-bold text-white mb-3">Connect With Us</h3>
+                                <p className="text-gray-400 text-sm mb-4">Follow us on social media for updates and news</p>
                                 <div className="flex justify-center gap-4">
-                                    <a href="#" className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white hover:text-secondary transition-all duration-300">
-                                        <i className="fab fa-facebook-f"></i>
+                                    {['facebook-f', 'twitter', 'instagram', 'linkedin-in', 'youtube'].map((social, idx) => (
+                                        <a key={idx} href="#" className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white hover:text-gray-900 transition-all duration-300 text-white">
+                                            <i className={`fab fa-${social}`}></i>
+                                        </a>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* Emergency Contact */}
+                            <div className="glass-card-emergency rounded-2xl p-6 text-center">
+                                <i className="fas fa-phone-volume text-3xl text-gray-700 mb-3"></i>
+                                <h3 className="text-lg font-bold text-gray-900 mb-1">Need Immediate Assistance?</h3>
+                                <p className="text-gray-500 text-sm mb-3">Call our admission helpline for urgent queries</p>
+                                <div className="flex flex-wrap justify-center gap-3">
+                                    <a href="tel:9874672145" className="px-5 py-2 bg-gray-900 text-white rounded-lg font-semibold hover:bg-gray-800 transition-all duration-300 text-sm">
+                                        <i className="fas fa-phone mr-2"></i> 9874672145
                                     </a>
-                                    <a href="#" className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white hover:text-secondary transition-all duration-300">
-                                        <i className="fab fa-twitter"></i>
-                                    </a>
-                                    <a href="#" className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white hover:text-secondary transition-all duration-300">
-                                        <i className="fab fa-instagram"></i>
-                                    </a>
-                                    <a href="#" className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white hover:text-secondary transition-all duration-300">
-                                        <i className="fab fa-linkedin-in"></i>
-                                    </a>
-                                    <a href="#" className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white hover:text-secondary transition-all duration-300">
-                                        <i className="fab fa-youtube"></i>
+                                    <a href="tel:8240390821" className="px-5 py-2 border border-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-900 hover:text-white hover:border-gray-900 transition-all duration-300 text-sm">
+                                        <i className="fas fa-phone mr-2"></i> 8240390821
                                     </a>
                                 </div>
                             </div>
@@ -242,18 +314,18 @@ const Contact = () => {
             </section>
 
             {/* FAQ Section */}
-            <section className="py-20 bg-white">
+            <section ref={faqRef} className="py-20 bg-white">
                 <div className="container mx-auto px-4">
                     <div className="text-center mb-12">
-                        <span className="text-secondary text-sm font-semibold uppercase tracking-wider">FAQs</span>
-                        <h2 className="text-3xl md:text-4xl font-bold text-primary mt-2">Frequently Asked Questions</h2>
-                        <p className="text-gray-600 max-w-2xl mx-auto mt-4">Find answers to common questions about admissions and programs</p>
+                        <span className="text-gray-500 text-sm uppercase tracking-wider">FAQs</span>
+                        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2">Frequently Asked Questions</h2>
+                        <p className="text-gray-500 max-w-2xl mx-auto mt-4">Find answers to common questions about admissions and programs</p>
                     </div>
                     <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
                         {faqs.map((faq, idx) => (
-                            <div key={idx} className="bg-gray-50 rounded-xl p-5 hover:shadow-md transition-all duration-300">
-                                <h3 className="font-bold text-primary mb-2 flex items-center gap-2">
-                                    <i className="fas fa-question-circle text-secondary text-sm"></i>
+                            <div key={idx} className="faq-card glass-card-faq rounded-xl p-5 transition-all duration-300 hover:-translate-y-1">
+                                <h3 className="font-bold text-gray-900 mb-2 flex items-center gap-2">
+                                    <i className="fas fa-question-circle text-gray-500 text-sm"></i>
                                     {faq.q}
                                 </h3>
                                 <p className="text-gray-600 text-sm pl-6">{faq.a}</p>
@@ -263,69 +335,62 @@ const Contact = () => {
                 </div>
             </section>
 
-            {/* Emergency Contact Section */}
-            <section className="py-16 bg-gray-50">
-                <div className="container mx-auto px-4">
-                    <div className="bg-white rounded-2xl p-8 text-center max-w-3xl mx-auto shadow-sm">
-                        <i className="fas fa-phone-volume text-4xl text-secondary mb-4"></i>
-                        <h3 className="text-xl font-bold text-primary mb-2">Need Immediate Assistance?</h3>
-                        <p className="text-gray-500 mb-4">Call our admission helpline for urgent queries</p>
-                        <div className="flex flex-wrap justify-center gap-4">
-                            <a href="tel:9874672145" className="px-6 py-3 bg-secondary text-white rounded-xl font-semibold hover:bg-primary transition-all duration-300">
-                                <i className="fas fa-phone mr-2"></i> 9874672145
-                            </a>
-                            <a href="tel:8240390821" className="px-6 py-3 border-2 border-secondary text-secondary rounded-xl font-semibold hover:bg-secondary hover:text-white transition-all duration-300">
-                                <i className="fas fa-phone mr-2"></i> 8240390821
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
             {/* CTA Section */}
-            <section className="py-16 bg-gradient-to-r from-primary to-secondary">
-                <div className="container mx-auto px-4 text-center">
-                    <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">Ready to Start Your Journey?</h2>
-                    <p className="text-white/80 mb-6">Visit our campus or contact us to learn more about our programs</p>
-                    <Link to="/">
-                        <button className="px-8 py-3 bg-white text-primary rounded-xl font-semibold hover:shadow-xl transition-all duration-300">
-                            Explore Homepage <i className="fas fa-arrow-right ml-2"></i>
-                        </button>
-                    </Link>
-                </div>
-            </section>
+            <CTA
+                title="Ready to Start Your Journey?"
+                subtitle="Visit our campus or contact us to learn more about our programs"
+                buttonText="Explore Homepage"
+                buttonLink="/"
+                dark={true}
+            />
 
             <style>{`
-                @keyframes fadeInUp {
-                    from {
-                        opacity: 0;
-                        transform: translateY(30px);
-                    }
-                    to {
-                        opacity: 1;
-                        transform: translateY(0);
-                    }
+                .glass-card-contact {
+                    background: rgba(255, 255, 255, 0.9);
+                    backdrop-filter: blur(8px);
+                    border: 1px solid rgba(0, 0, 0, 0.05);
+                    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
                 }
-                @keyframes fadeIn {
-                    from {
-                        opacity: 0;
-                        transform: translateY(-10px);
-                    }
-                    to {
-                        opacity: 1;
-                        transform: translateY(0);
-                    }
+                
+                .glass-card-contact:hover {
+                    background: rgba(255, 255, 255, 1);
+                    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
                 }
-                .animate-fadeInUp {
-                    animation: fadeInUp 0.8s ease-out forwards;
+                
+                .glass-card-form {
+                    background: rgba(255, 255, 255, 0.95);
+                    backdrop-filter: blur(10px);
+                    border: 1px solid rgba(0, 0, 0, 0.05);
+                    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
                 }
-                .animate-fadeIn {
-                    animation: fadeIn 0.3s ease-out forwards;
+                
+                .glass-card-map {
+                    background: rgba(255, 255, 255, 0.9);
+                    backdrop-filter: blur(8px);
+                    border: 1px solid rgba(0, 0, 0, 0.05);
                 }
-                .animation-delay-200 {
-                    animation-delay: 0.2s;
-                    opacity: 0;
-                    animation-fill-mode: forwards;
+                
+                .glass-card-social {
+                    background: rgba(0, 0, 0, 0.85);
+                    backdrop-filter: blur(10px);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                }
+                
+                .glass-card-emergency {
+                    background: rgba(255, 255, 255, 0.9);
+                    backdrop-filter: blur(8px);
+                    border: 1px solid rgba(0, 0, 0, 0.05);
+                }
+                
+                .glass-card-faq {
+                    background: rgba(255, 255, 255, 0.85);
+                    backdrop-filter: blur(8px);
+                    border: 1px solid rgba(0, 0, 0, 0.05);
+                }
+                
+                .glass-card-faq:hover {
+                    background: rgba(255, 255, 255, 0.95);
+                    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
                 }
             `}</style>
         </div>
