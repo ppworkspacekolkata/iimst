@@ -200,65 +200,146 @@ const About = () => {
             />
 
             {/* Who We Are Section with Glass Cards */}
-            <section ref={storyRef} className="py-20 bg-white">
-                <div className="container mx-auto px-4">
-                    <div className="flex flex-col lg:flex-row gap-12 items-center">
+            {/* Who We Are Section - Unique Premium Design */}
+            <section ref={storyRef} className="py-20 relative overflow-hidden bg-gradient-to-br from-white to-gray-50">
+                {/* Animated Background Elements */}
+                <div className="absolute top-0 right-0 w-96 h-96 bg-gray-200/30 rounded-full blur-3xl animate-float-slow"></div>
+                <div className="absolute bottom-0 left-0 w-80 h-80 bg-gray-100/50 rounded-full blur-3xl animate-float-slow [animation-delay:3s]"></div>
+
+                <div className="container mx-auto px-4 relative z-10">
+                    {/* Section Header */}
+                    <div className="text-center mb-12">
+                        <div className="inline-flex items-center gap-2 bg-gray-100 px-4 py-2 rounded-full mb-4">
+                            <i className="fas fa-info-circle text-gray-600 text-xs"></i>
+                            <span className="text-gray-600 text-xs font-medium tracking-wide">Our Story</span>
+                        </div>
+                        <h2 className="text-3xl md:text-4xl font-bold text-gray-900">Who We Are</h2>
+                        <p className="text-gray-500 text-sm mt-2 max-w-md mx-auto">Building future-ready professionals since 2010</p>
+                    </div>
+
+                    <div className="flex flex-col lg:flex-row gap-10 items-center">
+                        {/* Left Content - Enhanced */}
                         <div className="story-left flex-1">
-                            <span className="text-gray-500 text-sm uppercase tracking-wider">Our Story</span>
-                            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-4">Who We Are</h2>
-                            <p className="text-gray-600 leading-relaxed mb-6">
-                                IIMST is a premier institute offering industry-oriented Management, Engineering, Paramedical and Skill Development programs.
-                                We are committed to academic excellence, practical learning, global exposure and holistic development to build future-ready professionals.
-                            </p>
-                            <p className="text-gray-600 leading-relaxed">
-                                As a collaborative partner of colleges under AICTE approval and affiliated from MAKAUT University,
-                                we take pride in our NAAC 'B+' Grade accreditation, ensuring quality education that meets global standards.
-                            </p>
+                            <div className="space-y-5">
+                                <p className="text-gray-600 leading-relaxed">
+                                    IIMST is a premier institute offering industry-oriented Management, Engineering, Paramedical and Skill Development programs.
+                                    We are committed to academic excellence, practical learning, global exposure and holistic development to build future-ready professionals.
+                                </p>
+                                <p className="text-gray-600 leading-relaxed">
+                                    As a collaborative partner of colleges under AICTE approval and affiliated from MAKAUT University,
+                                    we take pride in our NAAC 'B+' Grade accreditation, ensuring quality education that meets global standards.
+                                </p>
+                            </div>
+
+                            {/* Stats Grid - 2x2 with Icons */}
                             <div className="grid grid-cols-2 gap-4 mt-8">
-                                <div className="glass-card-stat p-4 text-center rounded-xl">
+                                <div className="group bg-white rounded-2xl p-4 text-center shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-gray-100">
+                                    <div className="w-12 h-12 mx-auto rounded-full bg-gray-100 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300">
+                                        <i className="fas fa-calendar-alt text-gray-700 text-lg"></i>
+                                    </div>
                                     <div className="text-2xl font-bold text-gray-900">14+</div>
-                                    <div className="text-sm text-gray-500">Years of Excellence</div>
+                                    <div className="text-xs text-gray-500">Years of Excellence</div>
                                 </div>
-                                <div className="glass-card-stat p-4 text-center rounded-xl">
+                                <div className="group bg-white rounded-2xl p-4 text-center shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-gray-100">
+                                    <div className="w-12 h-12 mx-auto rounded-full bg-gray-100 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300">
+                                        <i className="fas fa-users text-gray-700 text-lg"></i>
+                                    </div>
                                     <div className="text-2xl font-bold text-gray-900">5000+</div>
-                                    <div className="text-sm text-gray-500">Alumni Network</div>
+                                    <div className="text-xs text-gray-500">Alumni Network</div>
                                 </div>
-                                <div className="glass-card-stat p-4 text-center rounded-xl">
+                                <div className="group bg-white rounded-2xl p-4 text-center shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-gray-100">
+                                    <div className="w-12 h-12 mx-auto rounded-full bg-gray-100 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300">
+                                        <i className="fas fa-chalkboard-user text-gray-700 text-lg"></i>
+                                    </div>
                                     <div className="text-2xl font-bold text-gray-900">50+</div>
-                                    <div className="text-sm text-gray-500">Expert Faculty</div>
+                                    <div className="text-xs text-gray-500">Expert Faculty</div>
                                 </div>
-                                <div className="glass-card-stat p-4 text-center rounded-xl">
+                                <div className="group bg-white rounded-2xl p-4 text-center shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-gray-100">
+                                    <div className="w-12 h-12 mx-auto rounded-full bg-gray-100 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300">
+                                        <i className="fas fa-handshake text-gray-700 text-lg"></i>
+                                    </div>
                                     <div className="text-2xl font-bold text-gray-900">100+</div>
-                                    <div className="text-sm text-gray-500">Corporate Partners</div>
+                                    <div className="text-xs text-gray-500">Corporate Partners</div>
+                                </div>
+                            </div>
+
+                            {/* Trust Badge */}
+                            <div className="flex items-center gap-3 mt-6 p-3 bg-gray-50 rounded-xl border border-gray-100">
+                                <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center">
+                                    <i className="fas fa-shield-alt text-gray-600 text-sm"></i>
+                                </div>
+                                <div>
+                                    <div className="text-xs font-semibold text-gray-900">NAAC Accredited</div>
+                                    <div className="text-[10px] text-gray-500">'B+' Grade with AICTE Approval</div>
                                 </div>
                             </div>
                         </div>
-                        <div className="story-right flex-1">
-                            <div className="relative glass-card-image rounded-2xl overflow-hidden shadow-2xl">
-                                <div className="absolute inset-0 bg-gradient-to-t from-gray-900/20 to-transparent"></div>
-                                <img
-                                    src="https://images.pexels.com/photos/256490/pexels-photo-256490.jpeg?auto=compress&cs=tinysrgb&w=600"
-                                    alt="IIMST Campus"
-                                    className="w-full h-auto object-cover"
-                                />
-                                {/* Floating Glass Card on Image */}
-                                <div className="absolute -bottom-6 left-4 right-4 glass-card-stats p-3 rounded-xl">
-                                    <div className="flex justify-between items-center">
-                                        <div className="text-center flex-1">
-                                            <div className="text-lg font-bold text-white">5000+</div>
-                                            <div className="text-xs text-white/70">Students</div>
-                                        </div>
-                                        <div className="w-px h-8 bg-white/30"></div>
-                                        <div className="text-center flex-1">
-                                            <div className="text-lg font-bold text-white">98%</div>
-                                            <div className="text-xs text-white/70">Placement</div>
-                                        </div>
-                                        <div className="w-px h-8 bg-white/30"></div>
-                                        <div className="text-center flex-1">
-                                            <div className="text-lg font-bold text-white">1200+</div>
-                                            <div className="text-xs text-white/70">Recruiters</div>
+
+                        {/* Right Side - Compact Image Card */}
+                        <div className="story-right flex-1 max-w-md mx-auto lg:max-w-sm">
+                            {/* Main Image Card - Smaller */}
+                            <div className="relative group">
+                                {/* Image Container */}
+                                <div className="relative rounded-2xl overflow-hidden shadow-xl">
+                                    <img
+                                        src="https://images.pexels.com/photos/256490/pexels-photo-256490.jpeg?auto=compress&cs=tinysrgb&w=500"
+                                        alt="IIMST Campus"
+                                        className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                                    />
+                                    {/* Gradient Overlay */}
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+
+                                    {/* Stats Overlay Card - Bottom */}
+                                    <div className="absolute -bottom-5 left-4 right-4 bg-black/60 backdrop-blur-md rounded-xl p-3 shadow-xl border border-white/20">
+                                        <div className="flex justify-between items-center">
+                                            <div className="text-center flex-1">
+                                                <div className="text-base font-bold text-white">5000+</div>
+                                                <div className="text-[10px] text-white/60">Students</div>
+                                            </div>
+                                            <div className="w-px h-6 bg-white/20"></div>
+                                            <div className="text-center flex-1">
+                                                <div className="text-base font-bold text-white">98%</div>
+                                                <div className="text-[10px] text-white/60">Placement</div>
+                                            </div>
+                                            <div className="w-px h-6 bg-white/20"></div>
+                                            <div className="text-center flex-1">
+                                                <div className="text-base font-bold text-white">1200+</div>
+                                                <div className="text-[10px] text-white/60">Recruiters</div>
+                                            </div>
                                         </div>
                                     </div>
+                                </div>
+
+                                {/* Floating Badge - Top Right */}
+                                <div className="absolute -top-3 -right-3 bg-white rounded-xl px-3 py-1.5 shadow-lg border border-gray-100 animate-float">
+                                    <div className="flex items-center gap-1.5">
+                                        <i className="fas fa-award text-yellow-500 text-xs"></i>
+                                        <span className="text-xs font-semibold text-gray-800">Top Ranked</span>
+                                    </div>
+                                </div>
+
+                                {/* Floating Badge - Bottom Left */}
+                                <div className="absolute -bottom-3 -left-3 bg-white rounded-xl px-3 py-1.5 shadow-lg border border-gray-100 animate-float [animation-delay:1s]">
+                                    <div className="flex items-center gap-1.5">
+                                        <div className="flex gap-0.5">
+                                            <i className="fas fa-star text-yellow-400 text-[8px]"></i>
+                                            <i className="fas fa-star text-yellow-400 text-[8px]"></i>
+                                            <i className="fas fa-star text-yellow-400 text-[8px]"></i>
+                                            <i className="fas fa-star text-yellow-400 text-[8px]"></i>
+                                            <i className="fas fa-star text-yellow-400 text-[8px]"></i>
+                                        </div>
+                                        <span className="text-xs font-semibold text-gray-800">4.9 Rating</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Quote Card */}
+                            <div className="mt-8 p-4 bg-white rounded-xl shadow-sm border border-gray-100">
+                                <div className="flex gap-3">
+                                    <i className="fas fa-quote-left text-gray-300 text-lg"></i>
+                                    <p className="text-gray-500 text-xs italic leading-relaxed">
+                                        "IIMST has transformed thousands of careers through quality education and industry-focused training."
+                                    </p>
                                 </div>
                             </div>
                         </div>

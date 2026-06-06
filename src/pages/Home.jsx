@@ -320,102 +320,147 @@ const Home = () => {
     return (
         <div className="bg-white overflow-hidden">
             {/* Hero Section */}
-            <section ref={heroRef} className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-gray-50 to-white">
+            {/* Hero Section - Premium Design (No style tag inside) */}
+            <section ref={heroRef} className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-gray-50 via-white to-gray-100">
+                {/* Animated Background Orbs */}
+                <div className="absolute top-20 left-10 w-72 h-72 bg-gray-300/20 rounded-full blur-3xl animate-float-slow"></div>
+                <div className="absolute bottom-20 right-10 w-60 h-60 bg-gray-400/10 rounded-full blur-3xl animate-float-slow [animation-delay:3s]"></div>
+                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-gray-200/5 rounded-full blur-3xl animate-pulse-slow"></div>
+
                 <div className="container mx-auto px-4 py-16 relative z-10">
                     <div className="flex flex-col lg:flex-row items-center gap-12">
                         {/* Left Content */}
                         <div className="hero-left-content flex-1">
-                            <div className="hero-badge inline-flex items-center gap-2 bg-gray-900/10 backdrop-blur-sm px-4 py-2 rounded-full mb-6">
-                                <span className="w-2 h-2 bg-gray-900 rounded-full animate-pulse"></span>
-                                <span className="text-gray-800 text-sm font-medium">#1 Ranked Institute in Eastern India</span>
+                            {/* Animated Badge */}
+                            <div className="hero-badge inline-flex items-center gap-2 bg-gray-900/5 backdrop-blur-sm px-4 py-2 rounded-full mb-5 border border-gray-200/50 shadow-sm hover:shadow-md transition-all duration-300">
+                                <span className="relative flex h-2 w-2">
+                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gray-900 opacity-75"></span>
+                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-gray-900"></span>
+                                </span>
+                                <span className="text-gray-800 text-xs font-medium tracking-wide">#1 Ranked Institute in Eastern India</span>
                             </div>
-                            <h1 className="hero-title text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6">
+
+                            {/* Main Heading */}
+                            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-5">
                                 Shape Your
-                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-800 to-gray-600">
-                                    Global Future
+                                <span className="relative inline-block">
+                                    <span className="absolute inset-0 bg-gradient-to-r from-gray-800 to-gray-600 blur-2xl opacity-30"></span>
+                                    <span className="relative text-transparent bg-clip-text bg-gradient-to-r from-gray-800 to-gray-600">
+                                        Global Future
+                                    </span>
                                 </span>
                                 <br />
-                                With IIMST
+                                <span className="relative inline-block mt-2">With IIMST</span>
                             </h1>
-                            <p className="hero-desc text-lg text-gray-600 mb-8 leading-relaxed max-w-lg">
-                                Join the premier institute that nurtures talent and creates industry-ready professionals.
+
+                            {/* Description */}
+                            <p className="hero-desc text-base md:text-lg text-gray-600 mb-6 leading-relaxed max-w-lg">
+                                Join the premier institute that nurtures talent, inspires innovation, and creates industry-ready professionals for the global marketplace. Your journey to excellence begins here.
                             </p>
-                            <div className="hero-buttons flex flex-wrap gap-4 mb-10">
+
+                            {/* CTA Buttons */}
+                            <div className="hero-buttons flex flex-wrap gap-4 mb-8">
                                 <Link to="/contact">
-                                    <button className="group px-8 py-3.5 bg-gray-900 text-white rounded-xl font-semibold hover:bg-gray-800 transition-all duration-300 shadow-lg flex items-center gap-2">
-                                        Apply Now
-                                        <i className="fas fa-arrow-right group-hover:translate-x-1 transition"></i>
+                                    <button className="group relative px-6 py-3 bg-gray-900 text-white rounded-xl font-semibold overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
+                                        <span className="absolute inset-0 w-0 bg-gradient-to-r from-gray-800 to-gray-700 transition-all duration-500 ease-out group-hover:w-full"></span>
+                                        <span className="relative flex items-center gap-2 z-10 text-sm">
+                                            Apply Now
+                                            <i className="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform duration-300"></i>
+                                        </span>
                                     </button>
                                 </Link>
                                 <Link to="/about">
-                                    <button className="px-8 py-3.5 border border-gray-300 text-gray-700 rounded-xl font-semibold hover:bg-gray-50 transition-all duration-300">
+                                    <button className="group px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-xl font-semibold hover:bg-gray-900 hover:text-white hover:border-gray-900 transition-all duration-300 text-sm">
                                         Explore Programs
+                                        <i className="fas fa-play ml-2 text-xs group-hover:translate-x-1 transition-transform duration-300 inline-block"></i>
                                     </button>
                                 </Link>
                             </div>
-                            <div className="hero-badges flex flex-wrap gap-4">
-                                <div className="flex items-center gap-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm">
-                                    <i className="fas fa-check-circle text-gray-700 text-sm"></i>
-                                    <span className="text-sm text-gray-700">AICTE Approved</span>
+
+                            {/* Trust Badges */}
+                            <div className="hero-badges flex flex-wrap gap-3">
+                                <div className="group flex items-center gap-2 bg-white/80 backdrop-blur-sm px-3 py-1.5 rounded-full shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300 hover:-translate-y-0.5">
+                                    <div className="w-5 h-5 rounded-full bg-gray-100 flex items-center justify-center">
+                                        <i className="fas fa-check-circle text-gray-700 text-[10px]"></i>
+                                    </div>
+                                    <span className="text-xs text-gray-700 font-medium">AICTE Approved</span>
                                 </div>
-                                <div className="flex items-center gap-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm">
-                                    <i className="fas fa-check-circle text-gray-700 text-sm"></i>
-                                    <span className="text-sm text-gray-700">MAKAUT Affiliated</span>
+                                <div className="group flex items-center gap-2 bg-white/80 backdrop-blur-sm px-3 py-1.5 rounded-full shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300 hover:-translate-y-0.5">
+                                    <div className="w-5 h-5 rounded-full bg-gray-100 flex items-center justify-center">
+                                        <i className="fas fa-check-circle text-gray-700 text-[10px]"></i>
+                                    </div>
+                                    <span className="text-xs text-gray-700 font-medium">MAKAUT Affiliated</span>
                                 </div>
-                                <div className="flex items-center gap-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm">
-                                    <i className="fas fa-star text-gray-700 text-sm"></i>
-                                    <span className="text-sm text-gray-700">NAAC B+ Grade</span>
+                                <div className="group flex items-center gap-2 bg-white/80 backdrop-blur-sm px-3 py-1.5 rounded-full shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300 hover:-translate-y-0.5">
+                                    <div className="w-5 h-5 rounded-full bg-gray-100 flex items-center justify-center">
+                                        <i className="fas fa-star text-gray-700 text-[10px]"></i>
+                                    </div>
+                                    <span className="text-xs text-gray-700 font-medium">NAAC B+ Grade</span>
                                 </div>
                             </div>
                         </div>
 
-                        {/* Right Side - Image with Glass Morphism */}
+                        {/* Right Side - Smaller Image Collage */}
                         <div className="hero-right-content flex-1 relative">
                             <div className="relative max-w-md mx-auto lg:max-w-full">
-                                <div className="relative w-full max-w-[400px] md:max-w-[500px] lg:max-w-[600px] mx-auto">
-                                    <div className="glass-card-image-main rounded-2xl overflow-hidden shadow-2xl">
+                                <div className="relative w-full max-w-[380px] md:max-w-[420px] lg:max-w-[480px] mx-auto">
+                                    {/* Main Image Card - Smaller */}
+                                    <div className="group relative rounded-2xl overflow-hidden shadow-2xl transition-all duration-500 hover:shadow-3xl">
                                         <img
                                             src="https://images.pexels.com/photos/256490/pexels-photo-256490.jpeg?auto=compress&cs=tinysrgb&w=600"
                                             alt="IIMST Campus"
-                                            className="w-full h-auto object-cover"
+                                            className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
                                         />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
-                                    </div>
-                                    <div className="absolute -bottom-6 left-4 right-4 glass-card-stats-premium p-4 rounded-xl shadow-xl">
-                                        <div className="flex justify-between items-center">
-                                            <div className="text-center flex-1">
-                                                <div className="text-xl font-bold text-white">{counters.students}+</div>
-                                                <div className="text-xs text-white/70">Students</div>
-                                            </div>
-                                            <div className="w-px h-10 bg-white/30"></div>
-                                            <div className="text-center flex-1">
-                                                <div className="text-xl font-bold text-white">{counters.placements}%</div>
-                                                <div className="text-xs text-white/70">Placement</div>
-                                            </div>
-                                            <div className="w-px h-10 bg-white/30"></div>
-                                            <div className="text-center flex-1">
-                                                <div className="text-xl font-bold text-white">{counters.recruiters}+</div>
-                                                <div className="text-xs text-white/70">Recruiters</div>
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+
+                                        {/* Center Glass Info Box - Smaller */}
+                                        <div className="absolute inset-0 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500">
+                                            <div className="bg-black/60 backdrop-blur-md text-center p-4 rounded-xl border border-white/20 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                                                <i className="fas fa-graduation-cap text-2xl text-white mb-2"></i>
+                                                <h3 className="text-white font-bold text-base">Welcome to IIMST</h3>
+                                                <p className="text-white/80 text-xs">Where dreams take flight</p>
                                             </div>
                                         </div>
                                     </div>
-                                    <div className="floating-card-1 absolute -top-4 -left-4 glass-card-floating-premium px-3 py-2 rounded-xl shadow-xl">
+
+                                    {/* Bottom Stats Card - Smaller */}
+                                    <div className="absolute -bottom-6 left-4 right-4 bg-black/60 backdrop-blur-xl p-3 rounded-xl shadow-2xl border border-white/20 z-20">
+                                        <div className="flex justify-between items-center">
+                                            <div className="text-center flex-1 group cursor-pointer">
+                                                <div className="text-lg font-bold text-white group-hover:scale-110 transition-transform duration-300">{counters.students}+</div>
+                                                <div className="text-[10px] text-white/70 mt-0.5">Students</div>
+                                            </div>
+                                            <div className="w-px h-8 bg-white/20"></div>
+                                            <div className="text-center flex-1 group cursor-pointer">
+                                                <div className="text-lg font-bold text-white group-hover:scale-110 transition-transform duration-300">{counters.placements}%</div>
+                                                <div className="text-[10px] text-white/70 mt-0.5">Placement</div>
+                                            </div>
+                                            <div className="w-px h-8 bg-white/20"></div>
+                                            <div className="text-center flex-1 group cursor-pointer">
+                                                <div className="text-lg font-bold text-white group-hover:scale-110 transition-transform duration-300">{counters.recruiters}+</div>
+                                                <div className="text-[10px] text-white/70 mt-0.5">Recruiters</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Floating Cards - Smaller */}
+                                    <div className="absolute -top-4 -left-4 bg-black/55 backdrop-blur-md px-3 py-2 rounded-xl shadow-xl border border-white/25 z-30 animate-float">
                                         <div className="flex items-center gap-2">
-                                            <i className="fas fa-trophy text-xl text-yellow-500"></i>
+                                            <div className="w-7 h-7 rounded-full bg-yellow-500/20 flex items-center justify-center">
+                                                <i className="fas fa-trophy text-yellow-500 text-sm"></i>
+                                            </div>
                                             <div>
                                                 <div className="text-xs font-bold text-white">Top Ranked</div>
                                                 <div className="text-[10px] text-white/70">Top 10 in India</div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div className="floating-card-2 absolute -bottom-4 -right-4 glass-card-floating-premium px-3 py-2 rounded-xl shadow-xl">
+                                    <div className="absolute -bottom-6 -right-4 bg-black/55 backdrop-blur-md px-3 py-2 rounded-xl shadow-xl border border-white/25 z-30 animate-float [animation-delay:1s]">
                                         <div className="flex items-center gap-2">
                                             <div className="flex gap-0.5">
-                                                <i className="fas fa-star text-yellow-400 text-xs"></i>
-                                                <i className="fas fa-star text-yellow-400 text-xs"></i>
-                                                <i className="fas fa-star text-yellow-400 text-xs"></i>
-                                                <i className="fas fa-star text-yellow-400 text-xs"></i>
-                                                <i className="fas fa-star text-yellow-400 text-xs"></i>
+                                                {[...Array(5)].map((_, i) => (
+                                                    <i key={i} className="fas fa-star text-yellow-400 text-[10px]"></i>
+                                                ))}
                                             </div>
                                             <div>
                                                 <div className="text-xs font-bold text-white">4.9/5</div>
@@ -423,32 +468,124 @@ const Home = () => {
                                             </div>
                                         </div>
                                     </div>
+                                    <div className="absolute top-1/4 -right-5 bg-black/55 backdrop-blur-md px-2 py-1.5 rounded-lg shadow-xl border border-white/25 z-30 animate-float [animation-delay:2s]">
+                                        <div className="flex items-center gap-1.5">
+                                            <i className="fas fa-user-graduate text-white text-[10px]"></i>
+                                            <span className="text-white text-[10px] font-medium">8000+ Alumni</span>
+                                        </div>
+                                    </div>
+                                    <div className="absolute bottom-1/4 -left-5 bg-black/55 backdrop-blur-md px-2 py-1.5 rounded-lg shadow-xl border border-white/25 z-30 animate-float [animation-delay:1.5s]">
+                                        <div className="flex items-center gap-1.5">
+                                            <i className="fas fa-building text-white text-[10px]"></i>
+                                            <span className="text-white text-[10px] font-medium">100+ Recruiters</span>
+                                        </div>
+                                    </div>
+
+                                    {/* Scroll Indicator */}
+                                    <div className="absolute -bottom-16 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-1 opacity-60 hover:opacity-100 transition-opacity duration-300">
+                                        <span className="text-[10px] text-gray-500">Scroll to explore</span>
+                                        <div className="w-4 h-6 border border-gray-400 rounded-full flex justify-center">
+                                            <div className="w-0.5 h-1.5 bg-gray-500 rounded-full mt-1 animate-bounce"></div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
+
+                {/* Wave Divider */}
+                <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-[0]">
+                    <svg className="relative block w-full h-10" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" className="fill-gray-50"></path>
+                    </svg>
+                </div>
             </section>
 
+
             {/* Stats Section */}
-            <section ref={statsRef} className="py-16 bg-gray-900">
-                <div className="container mx-auto px-4">
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                        <div className="stat-card glass-card-dark text-center p-6 rounded-2xl">
-                            <div className="text-3xl md:text-4xl font-bold text-white">{counters.recruiters}+</div>
-                            <div className="text-gray-300 text-sm mt-2">Recruiters</div>
+            {/* Stats Section - Premium Design */}
+            <section ref={statsRef} className="py-20 relative overflow-hidden">
+                {/* Animated Background */}
+                <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900"></div>
+
+                {/* Animated Gradient Orbs */}
+                <div className="absolute top-0 left-0 w-96 h-96 bg-white/5 rounded-full blur-3xl animate-float-slow"></div>
+                <div className="absolute bottom-0 right-0 w-80 h-80 bg-white/5 rounded-full blur-3xl animate-float-slow [animation-delay:3s]"></div>
+
+                <div className="container mx-auto px-4 relative z-10">
+                    {/* Section Label */}
+                    <div className="text-center mb-12">
+                        <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full mb-4">
+                            <i className="fas fa-chart-line text-white text-xs"></i>
+                            <span className="text-white/80 text-xs font-medium tracking-wide">Our Achievements</span>
                         </div>
-                        <div className="stat-card glass-card-dark text-center p-6 rounded-2xl">
-                            <div className="text-3xl md:text-4xl font-bold text-white">{counters.placements}%</div>
-                            <div className="text-gray-300 text-sm mt-2">Placement Rate</div>
+                        <h2 className="text-2xl md:text-3xl font-bold text-white">IIMST by Numbers</h2>
+                        <p className="text-white/60 text-sm mt-2 max-w-md mx-auto">A journey of excellence and success</p>
+                    </div>
+
+                    {/* Stats Grid */}
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
+                        {/* Stat 1 - Recruiters */}
+                        <div className="group relative bg-white/5 backdrop-blur-sm rounded-2xl p-6 text-center border border-white/10 hover:bg-white/10 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
+                            <div className="w-14 h-14 mx-auto rounded-full bg-white/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 group-hover:bg-white/20">
+                                <i className="fas fa-building text-white text-xl"></i>
+                            </div>
+                            <div className="text-3xl md:text-4xl font-bold text-white mb-1 counter">{counters.recruiters}+</div>
+                            <div className="text-white/60 text-sm">Recruiters</div>
+                            <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-12 h-0.5 bg-gradient-to-r from-transparent via-white/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                         </div>
-                        <div className="stat-card glass-card-dark text-center p-6 rounded-2xl">
-                            <div className="text-3xl md:text-4xl font-bold text-white">{counters.alumni}+</div>
-                            <div className="text-gray-300 text-sm mt-2">Alumni Network</div>
+
+                        {/* Stat 2 - Placement Rate */}
+                        <div className="group relative bg-white/5 backdrop-blur-sm rounded-2xl p-6 text-center border border-white/10 hover:bg-white/10 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
+                            <div className="w-14 h-14 mx-auto rounded-full bg-white/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 group-hover:bg-white/20">
+                                <i className="fas fa-chart-line text-white text-xl"></i>
+                            </div>
+                            <div className="text-3xl md:text-4xl font-bold text-white mb-1">{counters.placements}%</div>
+                            <div className="text-white/60 text-sm">Placement Rate</div>
+                            <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-12 h-0.5 bg-gradient-to-r from-transparent via-white/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                         </div>
-                        <div className="stat-card glass-card-dark text-center p-6 rounded-2xl">
-                            <div className="text-3xl md:text-4xl font-bold text-white">{counters.students}+</div>
-                            <div className="text-gray-300 text-sm mt-2">Current Students</div>
+
+                        {/* Stat 3 - Alumni Network */}
+                        <div className="group relative bg-white/5 backdrop-blur-sm rounded-2xl p-6 text-center border border-white/10 hover:bg-white/10 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
+                            <div className="w-14 h-14 mx-auto rounded-full bg-white/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 group-hover:bg-white/20">
+                                <i className="fas fa-users text-white text-xl"></i>
+                            </div>
+                            <div className="text-3xl md:text-4xl font-bold text-white mb-1">{counters.alumni}+</div>
+                            <div className="text-white/60 text-sm">Alumni Network</div>
+                            <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-12 h-0.5 bg-gradient-to-r from-transparent via-white/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        </div>
+
+                        {/* Stat 4 - Current Students */}
+                        <div className="group relative bg-white/5 backdrop-blur-sm rounded-2xl p-6 text-center border border-white/10 hover:bg-white/10 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
+                            <div className="w-14 h-14 mx-auto rounded-full bg-white/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 group-hover:bg-white/20">
+                                <i className="fas fa-user-graduate text-white text-xl"></i>
+                            </div>
+                            <div className="text-3xl md:text-4xl font-bold text-white mb-1">{counters.students}+</div>
+                            <div className="text-white/60 text-sm">Current Students</div>
+                            <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-12 h-0.5 bg-gradient-to-r from-transparent via-white/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        </div>
+                    </div>
+
+                    {/* Trust Bar */}
+                    <div className="mt-12 pt-8 border-t border-white/10">
+                        <div className="flex flex-wrap justify-center gap-6">
+                            <div className="flex items-center gap-2">
+                                <i className="fas fa-check-circle text-white/40 text-xs"></i>
+                                <span className="text-white/50 text-xs">15+ Years of Excellence</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <i className="fas fa-check-circle text-white/40 text-xs"></i>
+                                <span className="text-white/50 text-xs">50+ Expert Faculty</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <i className="fas fa-check-circle text-white/40 text-xs"></i>
+                                <span className="text-white/50 text-xs">100+ Corporate Partners</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <i className="fas fa-check-circle text-white/40 text-xs"></i>
+                                <span className="text-white/50 text-xs">25+ Global Tie-ups</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -548,48 +685,168 @@ const Home = () => {
             </section>
 
             {/* Placement Highlights */}
-            <section ref={placementRef} className="py-20 bg-gray-900">
-                <div className="container mx-auto px-4">
-                    <div className="flex flex-col lg:flex-row gap-12 items-center">
-                        <div className="placement-left flex-1">
-                            <span className="text-gray-400 text-sm uppercase tracking-wider">Career Success</span>
-                            <h2 className="text-3xl md:text-4xl font-bold text-white mt-2 mb-4">Outstanding Placement Records</h2>
-                            <p className="text-gray-300 mb-6">Our students consistently achieve remarkable career outcomes.</p>
-                            <div className="space-y-4">
-                                <div className="glass-card-dark rounded-xl p-5">
-                                    <div className="flex justify-between items-center mb-2">
-                                        <span className="font-semibold text-white">Highest CTC</span>
-                                        <span className="text-2xl font-bold text-white">₹13 LPA</span>
+            {/* Placement Highlights Section - Premium Modern Design */}
+            <section ref={placementRef} className="py-24 relative overflow-hidden">
+                {/* Animated Background */}
+                <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900"></div>
+
+                {/* Animated Gradient Orbs */}
+                <div className="absolute top-20 left-10 w-80 h-80 bg-white/5 rounded-full blur-3xl animate-float-slow"></div>
+                <div className="absolute bottom-20 right-10 w-96 h-96 bg-white/5 rounded-full blur-3xl animate-float-slow [animation-delay:3s]"></div>
+
+                <div className="container mx-auto px-4 relative z-10">
+                    {/* Section Header */}
+                    <div className="text-center mb-12">
+                        <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full mb-4">
+                            <i className="fas fa-chart-line text-white text-xs"></i>
+                            <span className="text-white/80 text-xs font-medium tracking-wide">Career Success</span>
+                        </div>
+                        <h2 className="text-3xl md:text-4xl font-bold text-white">Outstanding Placement Records</h2>
+                        <p className="text-white/60 text-sm mt-2 max-w-md mx-auto">Our students consistently achieve remarkable career outcomes</p>
+                    </div>
+
+                    <div className="flex flex-col lg:flex-row gap-8 items-stretch">
+                        {/* Left Side - Stats Cards */}
+                        <div className="placement-left flex-1 space-y-6">
+                            {/* Highest CTC Card */}
+                            <div className="group relative bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-all duration-500 hover:-translate-y-1">
+                                <div className="flex items-center justify-between mb-4">
+                                    <div className="flex items-center gap-3">
+                                        <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                                            <i className="fas fa-trophy text-white text-lg"></i>
+                                        </div>
+                                        <div>
+                                            <div className="text-white font-semibold">Highest CTC</div>
+                                            <div className="text-white/50 text-xs">Marketing Specialization</div>
+                                        </div>
                                     </div>
-                                    <div className="w-full bg-gray-700 rounded-full h-2">
-                                        <div className="bg-white h-2 rounded-full w-full"></div>
+                                    <div className="text-right">
+                                        <div className="text-3xl font-bold text-white">₹13<span className="text-lg"> LPA</span></div>
+                                        <div className="text-white/40 text-xs">offered by Amazon</div>
                                     </div>
                                 </div>
-                                <div className="glass-card-dark rounded-xl p-5">
-                                    <div className="flex justify-between items-center mb-2">
-                                        <span className="font-semibold text-white">Average CTC</span>
-                                        <span className="text-2xl font-bold text-white">₹6.68 LPA</span>
-                                    </div>
-                                    <div className="w-full bg-gray-700 rounded-full h-2">
-                                        <div className="bg-white h-2 rounded-full w-3/4"></div>
-                                    </div>
+                                <div className="w-full bg-white/10 rounded-full h-1.5">
+                                    <div className="bg-gradient-to-r from-white to-gray-400 h-1.5 rounded-full w-full"></div>
                                 </div>
                             </div>
+
+                            {/* Average CTC Card */}
+                            <div className="group relative bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-all duration-500 hover:-translate-y-1">
+                                <div className="flex items-center justify-between mb-4">
+                                    <div className="flex items-center gap-3">
+                                        <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                                            <i className="fas fa-chart-line text-white text-lg"></i>
+                                        </div>
+                                        <div>
+                                            <div className="text-white font-semibold">Average CTC</div>
+                                            <div className="text-white/50 text-xs">Across All Programs</div>
+                                        </div>
+                                    </div>
+                                    <div className="text-right">
+                                        <div className="text-3xl font-bold text-white">₹6.68<span className="text-lg"> LPA</span></div>
+                                        <div className="text-white/40 text-xs">+25% growth YoY</div>
+                                    </div>
+                                </div>
+                                <div className="w-full bg-white/10 rounded-full h-1.5">
+                                    <div className="bg-gradient-to-r from-white to-gray-400 h-1.5 rounded-full w-3/4"></div>
+                                </div>
+                            </div>
+
+                            {/* Placement Rate Card */}
+                            <div className="group relative bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-all duration-500 hover:-translate-y-1">
+                                <div className="flex items-center justify-between mb-4">
+                                    <div className="flex items-center gap-3">
+                                        <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                                            <i className="fas fa-building text-white text-lg"></i>
+                                        </div>
+                                        <div>
+                                            <div className="text-white font-semibold">Placement Rate</div>
+                                            <div className="text-white/50 text-xs">Successful Placements</div>
+                                        </div>
+                                    </div>
+                                    <div className="text-right">
+                                        <div className="text-3xl font-bold text-white">98<span className="text-lg">%</span></div>
+                                        <div className="text-white/40 text-xs">of eligible students</div>
+                                    </div>
+                                </div>
+                                <div className="w-full bg-white/10 rounded-full h-1.5">
+                                    <div className="bg-gradient-to-r from-white to-gray-400 h-1.5 rounded-full w-[98%]"></div>
+                                </div>
+                            </div>
+
+                            {/* View Details Button */}
                             <Link to="/placements">
-                                <button className="mt-6 px-6 py-3 bg-white text-gray-900 rounded-lg font-semibold hover:bg-gray-100 transition">
-                                    View Details <i className="fas fa-arrow-right ml-2"></i>
+                                <button className="group w-full mt-4 px-6 py-3 bg-white text-gray-900 rounded-xl font-semibold hover:bg-gray-100 transition-all duration-300 flex items-center justify-center gap-2">
+                                    View Full Placement Details
+                                    <i className="fas fa-arrow-right text-sm group-hover:translate-x-1 transition-transform duration-300"></i>
                                 </button>
                             </Link>
                         </div>
+
+                        {/* Right Side - Top Recruiters Grid */}
                         <div className="placement-right flex-1">
-                            <div className="glass-card rounded-2xl p-6">
-                                <h3 className="text-xl font-bold text-white mb-4">Top Recruiters</h3>
-                                <div className="grid grid-cols-2 gap-2">
-                                    {['TCS', 'Infosys', 'Wipro', 'Accenture', 'Deloitte', 'ICICI', 'HDFC', 'Amazon', 'IBM', 'Cognizant'].map((company, idx) => (
-                                        <div key={idx} className="glass-card-dark rounded-lg px-3 py-2 text-center text-white text-sm">
-                                            {company}
+                            <div className="group relative bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition-all duration-500 h-full">
+                                {/* Header with Decoration */}
+                                <div className="flex items-center justify-between mb-5 pb-3 border-b border-white/10">
+                                    <div className="flex items-center gap-2">
+                                        <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+                                            <i className="fas fa-handshake text-white text-sm"></i>
+                                        </div>
+                                        <h3 className="text-white font-bold text-lg">Top Recruiters</h3>
+                                    </div>
+                                    <span className="text-white/40 text-xs">2024-25 Season</span>
+                                </div>
+
+                                {/* Recruiters Grid - 3x4 Layout */}
+                                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                    {[
+                                        { name: 'Deloitte', icon: 'fas fa-chart-line', color: 'hover:border-white/30' },
+                                        { name: 'KPMG', icon: 'fas fa-chart-pie', color: 'hover:border-white/30' },
+                                        { name: 'EY', icon: 'fas fa-briefcase', color: 'hover:border-white/30' },
+                                        { name: 'PwC', icon: 'fas fa-chart-line', color: 'hover:border-white/30' },
+                                        { name: 'Amazon', icon: 'fab fa-amazon', color: 'hover:border-white/30' },
+                                        { name: 'Microsoft', icon: 'fab fa-microsoft', color: 'hover:border-white/30' },
+                                        { name: 'TCS', icon: 'fas fa-building', color: 'hover:border-white/30' },
+                                        { name: 'Infosys', icon: 'fas fa-code', color: 'hover:border-white/30' },
+                                        { name: 'Accenture', icon: 'fas fa-chart-line', color: 'hover:border-white/30' },
+                                        { name: 'IBM', icon: 'fab fa-ibm', color: 'hover:border-white/30' },
+                                        { name: 'ICICI Bank', icon: 'fas fa-university', color: 'hover:border-white/30' },
+                                        { name: 'HDFC Bank', icon: 'fas fa-university', color: 'hover:border-white/30' },
+                                    ].map((company, idx) => (
+                                        <div
+                                            key={idx}
+                                            className={`group/company flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/5 ${company.color} transition-all duration-300 hover:bg-white/10 hover:-translate-y-0.5`}
+                                        >
+                                            <div className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center">
+                                                <i className={`${company.icon} text-white text-[10px]`}></i>
+                                            </div>
+                                            <span className="text-white/80 text-xs font-medium">{company.name}</span>
                                         </div>
                                     ))}
+                                </div>
+
+                                {/* View All Link */}
+                                <div className="mt-5 pt-4 border-t border-white/10">
+                                    <Link to="/placements" className="group inline-flex items-center gap-2 text-white/50 hover:text-white text-xs transition-all duration-300">
+                                        View all 200+ recruiters
+                                        <i className="fas fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform duration-300"></i>
+                                    </Link>
+                                </div>
+                            </div>
+
+                            {/* Placement Stats Badge */}
+                            <div className="mt-4 flex items-center justify-between gap-3">
+                                <div className="flex-1 bg-white/5 backdrop-blur-sm rounded-xl px-4 py-3 text-center border border-white/5">
+                                    <div className="text-white font-bold text-lg">450+</div>
+                                    <div className="text-white/40 text-[10px]">Job Offers</div>
+                                </div>
+                                <div className="flex-1 bg-white/5 backdrop-blur-sm rounded-xl px-4 py-3 text-center border border-white/5">
+                                    <div className="text-white font-bold text-lg">100+</div>
+                                    <div className="text-white/40 text-[10px]">Companies</div>
+                                </div>
+                                <div className="flex-1 bg-white/5 backdrop-blur-sm rounded-xl px-4 py-3 text-center border border-white/5">
+                                    <div className="text-white font-bold text-lg">25+</div>
+                                    <div className="text-white/40 text-[10px]">Dream Offers</div>
                                 </div>
                             </div>
                         </div>
