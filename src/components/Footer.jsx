@@ -1,95 +1,94 @@
-import { Link } from 'react-router-dom'
-import { useState } from 'react'
+import { Link } from 'react-router-dom';
+import { useState, useEffect } from 'react';
 
 const Footer = () => {
-    const [email, setEmail] = useState('')
-    const [subscribed, setSubscribed] = useState(false)
-    const [isHovered, setIsHovered] = useState(false)
+    const [email, setEmail] = useState('');
+    const [subscribed, setSubscribed] = useState(false);
+    const [showBackToTop, setShowBackToTop] = useState(false);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            setShowBackToTop(window.scrollY > 300);
+        };
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
 
     const handleSubscribe = (e) => {
-        e.preventDefault()
+        e.preventDefault();
         if (email) {
-            setSubscribed(true)
-            setTimeout(() => setSubscribed(false), 3000)
-            setEmail('')
+            setSubscribed(true);
+            setTimeout(() => setSubscribed(false), 3000);
+            setEmail('');
         }
-    }
+    };
 
     const socialLinks = [
-        { icon: 'fab fa-facebook-f', url: '#', color: 'hover:bg-[#1877f2]', name: 'Facebook' },
-        { icon: 'fab fa-twitter', url: '#', color: 'hover:bg-[#1da1f2]', name: 'Twitter' },
-        { icon: 'fab fa-instagram', url: '#', color: 'hover:bg-[#e4405f]', name: 'Instagram' },
-        { icon: 'fab fa-linkedin-in', url: '#', color: 'hover:bg-[#0077b5]', name: 'LinkedIn' },
-        { icon: 'fab fa-youtube', url: '#', color: 'hover:bg-[#ff0000]', name: 'YouTube' },
-    ]
+        { icon: 'fab fa-facebook-f', url: '#', color: '#1877f2', name: 'Facebook' },
+        { icon: 'fab fa-twitter', url: '#', color: '#1da1f2', name: 'Twitter' },
+        { icon: 'fab fa-instagram', url: '#', color: '#e4405f', name: 'Instagram' },
+        { icon: 'fab fa-linkedin-in', url: '#', color: '#0077b5', name: 'LinkedIn' },
+        { icon: 'fab fa-youtube', url: '#', color: '#ff0000', name: 'YouTube' },
+    ];
 
     const quickLinks = [
-        { name: 'Home', path: '/', icon: 'fas fa-home' },
-        { name: 'About Us', path: '/about', icon: 'fas fa-info-circle' },
-        { name: 'Placements', path: '/placements', icon: 'fas fa-briefcase' },
-        { name: 'Contact Us', path: '/contact', icon: 'fas fa-envelope' },
-        { name: 'Admissions', path: '/contact', icon: 'fas fa-graduation-cap' },
-    ]
+        { name: 'Home', path: '/' },
+        { name: 'About Us', path: '/about' },
+        { name: 'Placements', path: '/placements' },
+        { name: 'Contact Us', path: '/contact' },
+        { name: 'Admissions', path: '/contact' },
+    ];
 
     const programs = [
-        { name: 'MBA', path: '/mba', desc: 'Master of Business Administration', icon: 'fas fa-chart-line' },
-        { name: 'BBA', path: '/bba', desc: 'Bachelor of Business Administration', icon: 'fas fa-building' },
-        { name: 'BCA', path: '/bca', desc: 'Bachelor of Computer Applications', icon: 'fas fa-laptop-code' },
-        { name: 'PGDM', path: '/pgdm', desc: 'Post Graduate Diploma in Management', icon: 'fas fa-graduation-cap' },
-    ]
+        { name: 'Master of Business Administration (MBA)', path: '/mba', duration: '2 Years' },
+        { name: 'Bachelor of Business Administration (BBA)', path: '/bba', duration: '3 Years' },
+        { name: 'Bachelor of Computer Applications (BCA)', path: '/bca', duration: '3 Years' },
+        { name: 'PGDM', path: '/pgdm', duration: '2 Years' },
+    ];
 
     const contactInfo = [
-        { icon: 'fas fa-map-marker-alt', text: 'Kolkata, West Bengal', detail: 'Ghola, Sodepur | Newtown | Moulali', hover: 'text-white' },
-        { icon: 'fas fa-phone-alt', text: '9874672145 | 8240390821', detail: '9903460558 | 9903489558', hover: 'text-white' },
-        { icon: 'fas fa-envelope', text: 'admissions@iimstkolkata.edu.in', detail: 'agpcfoundation@gmail.com', hover: 'text-white' },
-        { icon: 'fas fa-globe', text: 'www.iimstkolkata.edu.in', detail: '24/7 Online Support', hover: 'text-white' },
-    ]
+        { icon: 'fas fa-map-marker-alt', text: 'Ghola, Sodepur', detail: 'Main Campus' },
+        { icon: 'fas fa-building', text: 'Newtown', detail: 'City Campus' },
+        { icon: 'fas fa-city', text: 'Moulali, Kolkata', detail: 'City Office' },
+        { icon: 'fas fa-phone-alt', text: '+91 9903460558', detail: '+91 9903489558' },
+        { icon: 'fas fa-envelope', text: 'agpcfoundation@gmail.com', detail: 'www.iimstkolkata.edu.in' },
+    ];
 
     return (
-        <footer className="relative bg-[#0F172A] text-white mt-16 overflow-hidden">
-            {/* Animated Background Pattern */}
-            <div className="absolute inset-0 opacity-5">
-                <div className="absolute top-0 left-0 w-72 h-72 bg-white rounded-full blur-3xl animate-pulse"></div>
-                <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl animate-pulse delay-1000"></div>
-            </div>
+        <footer className="relative bg-[#0F172A] text-white mt-16">
+            {/* Top Decorative Border */}
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500"></div>
 
             {/* Main Footer Content */}
             <div className="relative container mx-auto px-4 py-12 z-10">
-                {/* Top Section with Newsletter - Glass Effect */}
-                <div className="glass-footer-section border-b border-white/10 pb-10 mb-10 rounded-2xl p-6">
-                    <div className="grid md:grid-cols-2 gap-8 items-center">
+                {/* Newsletter Section */}
+                <div className="bg-gradient-to-r from-amber-600/10 to-amber-500/5 rounded-2xl p-6 mb-10 border border-amber-500/20">
+                    <div className="grid md:grid-cols-2 gap-6 items-center">
                         <div>
-                            <div className="flex items-center gap-2 mb-2">
-                                <i className="fas fa-envelope text-gray-400 text-lg"></i>
-                                <h3 className="text-xl font-semibold text-white">Subscribe to Newsletter</h3>
-                            </div>
-                            <p className="text-gray-400 text-sm">Get latest updates about admissions, events, and placements directly in your inbox.</p>
+                            <h3 className="text-xl font-semibold text-white mb-1">Subscribe to Newsletter</h3>
+                            <p className="text-gray-400 text-sm">Get latest updates about admissions, events, and placements.</p>
                         </div>
                         <div>
                             <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3">
-                                <div className="flex-1 relative group">
-                                    <i className="fas fa-envelope absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500 group-focus-within:text-white transition-colors duration-300"></i>
-                                    <input
-                                        type="email"
-                                        placeholder="Enter your email address"
-                                        value={email}
-                                        onChange={(e) => setEmail(e.target.value)}
-                                        className="w-full pl-11 pr-4 py-3 rounded-xl bg-gray-800/50 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-gray-500 focus:bg-gray-800/80 transition-all duration-300"
-                                        required
-                                    />
-                                </div>
+                                <input
+                                    type="email"
+                                    placeholder="Your email address"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    className="flex-1 px-4 py-3 rounded-lg bg-gray-800/50 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-amber-500 focus:bg-gray-800 transition-all"
+                                    required
+                                />
                                 <button
                                     type="submit"
-                                    className="group px-6 py-3 bg-white text-gray-900 rounded-xl font-medium hover:bg-gray-100 transition-all duration-300 flex items-center justify-center gap-2 hover:shadow-lg hover:scale-105 transform"
+                                    className="px-6 py-3 bg-amber-600 text-white rounded-lg font-medium hover:bg-amber-700 transition-all duration-300 flex items-center justify-center gap-2"
                                 >
                                     <span>Subscribe</span>
-                                    <i className="fas fa-paper-plane text-sm group-hover:translate-x-1 transition-transform duration-300"></i>
+                                    <i className="fas fa-paper-plane text-xs"></i>
                                 </button>
                             </form>
                             {subscribed && (
-                                <p className="text-green-400 text-sm mt-3 animate-fadeIn flex items-center gap-1">
-                                    <i className="fas fa-check-circle"></i>
-                                    Thank you for subscribing!
+                                <p className="text-green-400 text-sm mt-2">
+                                    <i className="fas fa-check-circle mr-1"></i> Thank you for subscribing!
                                 </p>
                             )}
                         </div>
@@ -99,23 +98,29 @@ const Footer = () => {
                 {/* Footer Columns */}
                 <div className="grid md:grid-cols-4 gap-8 mb-10">
                     {/* Brand Column */}
-                    <div className="group">
-                        <h2 className="text-2xl text-white font-bold mb-2 group-hover:scale-105 transition-transform duration-300 origin-left">
-                            IIMST<span className="text-gray-400"> Kolkata</span>
-                        </h2>
-                        <p className="text-gray-500 text-sm mb-3">Unit of AGPC Foundation</p>
-                        <p className="text-gray-400 text-sm leading-relaxed">
-                            Shaping future leaders for a global tomorrow through quality education and innovation.
+                    <div>
+                        <div className="mb-4">
+                            <h2 className="text-2xl font-bold text-white">
+                                IIMST <span className="text-amber-400">Kolkata</span>
+                            </h2>
+                            <div className="w-12 h-0.5 bg-amber-500 mt-2"></div>
+                        </div>
+                        <p className="text-gray-400 text-sm leading-relaxed mb-4">
+                            Shaping future leaders for a global tomorrow through quality education, innovation, and holistic development.
                         </p>
-                        <div className="flex gap-3 mt-5">
+                        <p className="text-gray-500 text-xs mb-4">
+                            Unit of AGPC Foundation
+                        </p>
+                        {/* Social Links */}
+                        <div className="flex gap-3">
                             {socialLinks.map((social, idx) => (
                                 <a
                                     key={idx}
                                     href={social.url}
-                                    className={`group relative w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg ${social.color}`}
-                                    title={social.name}
+                                    className="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center hover:bg-amber-600 transition-all duration-300 hover:-translate-y-1"
+                                    style={{ backgroundColor: social.color }}
                                 >
-                                    <i className={`${social.icon} text-sm text-gray-400 transition-all duration-300 group-hover:text-white`}></i>
+                                    <i className={`${social.icon} text-sm text-white`}></i>
                                 </a>
                             ))}
                         </div>
@@ -123,19 +128,16 @@ const Footer = () => {
 
                     {/* Quick Links */}
                     <div>
-                        <h4 className="text-white font-semibold mb-4 relative inline-block">
-                            Quick Links
-                            <span className="absolute -bottom-1 left-0 w-8 h-0.5 bg-gray-500 rounded-full group-hover:w-full transition-all duration-300"></span>
-                        </h4>
+                        <h4 className="text-white font-semibold mb-4">Quick Links</h4>
                         <ul className="space-y-2">
                             {quickLinks.map((link, idx) => (
                                 <li key={idx}>
                                     <Link
                                         to={link.path}
-                                        className="group flex items-center gap-2 text-gray-400 hover:text-white transition-all duration-200 text-sm"
+                                        className="text-gray-400 hover:text-amber-400 transition-colors duration-200 text-sm flex items-center gap-2"
                                     >
-                                        <i className={`${link.icon} text-xs text-gray-500 group-hover:text-white transition-colors duration-200`}></i>
-                                        <span className="group-hover:translate-x-1 transition-transform duration-200">{link.name}</span>
+                                        <i className="fas fa-chevron-right text-[10px] text-amber-500"></i>
+                                        {link.name}
                                     </Link>
                                 </li>
                             ))}
@@ -144,26 +146,16 @@ const Footer = () => {
 
                     {/* Programs */}
                     <div>
-                        <h4 className="text-white font-semibold mb-4 relative inline-block">
-                            Our Programs
-                            <span className="absolute -bottom-1 left-0 w-8 h-0.5 bg-gray-500 rounded-full group-hover:w-full transition-all duration-300"></span>
-                        </h4>
-                        <ul className="space-y-3">
+                        <h4 className="text-white font-semibold mb-4">Our Programs</h4>
+                        <ul className="space-y-2">
                             {programs.map((program, idx) => (
                                 <li key={idx}>
                                     <Link
                                         to={program.path}
-                                        className="group block transition-all duration-200 hover:translate-x-1"
+                                        className="text-gray-400 hover:text-amber-400 transition-colors duration-200 text-sm flex items-center gap-2"
                                     >
-                                        <div className="flex items-center gap-2">
-                                            <i className={`${program.icon} text-xs text-gray-500 group-hover:text-white transition-colors duration-200`}></i>
-                                            <div className="text-gray-400 group-hover:text-white transition text-sm font-medium">
-                                                {program.name}
-                                            </div>
-                                        </div>
-                                        <div className="text-gray-600 text-xs mt-0.5 ml-5">
-                                            {program.desc}
-                                        </div>
+                                        <i className="fas fa-graduation-cap text-[10px] text-amber-500"></i>
+                                        <span>{program.name}</span>
                                     </Link>
                                 </li>
                             ))}
@@ -172,105 +164,55 @@ const Footer = () => {
 
                     {/* Contact Info */}
                     <div>
-                        <h4 className="text-white font-semibold mb-4 relative inline-block">
-                            Get in Touch
-                            <span className="absolute -bottom-1 left-0 w-8 h-0.5 bg-gray-500 rounded-full group-hover:w-full transition-all duration-300"></span>
-                        </h4>
-                        <div className="space-y-4">
+                        <h4 className="text-white font-semibold mb-4">Contact Us</h4>
+                        <ul className="space-y-3">
                             {contactInfo.map((info, idx) => (
-                                <div key={idx} className="flex items-start gap-3 group cursor-pointer">
-                                    <div className="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center group-hover:bg-gray-700 transition-all duration-300">
-                                        <i className={`${info.icon} text-gray-400 text-sm group-hover:text-white transition-colors duration-300`}></i>
-                                    </div>
+                                <li key={idx} className="flex gap-3">
+                                    <i className={`${info.icon} text-amber-500 text-sm mt-0.5`}></i>
                                     <div>
-                                        <p className="text-gray-400 text-sm group-hover:text-white transition-colors duration-300">
-                                            {info.text}
-                                        </p>
-                                        <p className="text-gray-600 text-xs">{info.detail}</p>
+                                        <p className="text-gray-300 text-sm">{info.text}</p>
+                                        <p className="text-gray-500 text-xs">{info.detail}</p>
                                     </div>
-                                </div>
+                                </li>
                             ))}
-                        </div>
+                        </ul>
                     </div>
                 </div>
 
                 {/* Bottom Bar */}
                 <div className="border-t border-gray-800 pt-6">
                     <div className="flex flex-col md:flex-row justify-between items-center gap-3">
-                        <p className="text-gray-500 text-xs flex items-center gap-2">
-                            <i className="fas fa-copyright text-xs"></i>
-                            {new Date().getFullYear()} IIMST Kolkata. All rights reserved.
+                        <p className="text-gray-500 text-xs">
+                            © {new Date().getFullYear()} IIMST Kolkata. All rights reserved.
                         </p>
-                        <div className="flex gap-6 text-xs">
-                            <a href="#" className="text-gray-500 hover:text-white transition-all duration-200 hover:translate-y-[-1px] inline-block">
-                                Privacy Policy
-                            </a>
-                            <a href="#" className="text-gray-500 hover:text-white transition-all duration-200 hover:translate-y-[-1px] inline-block">
-                                Terms & Conditions
-                            </a>
-                            <a href="#" className="text-gray-500 hover:text-white transition-all duration-200 hover:translate-y-[-1px] inline-block">
-                                Refund Policy
-                            </a>
+                        <div className="flex gap-5 text-xs">
+                            <a href="#" className="text-gray-500 hover:text-amber-400 transition-colors">Privacy Policy</a>
+                            <a href="#" className="text-gray-500 hover:text-amber-400 transition-colors">Terms & Conditions</a>
+                            <a href="#" className="text-gray-500 hover:text-amber-400 transition-colors">Refund Policy</a>
                         </div>
                     </div>
-                    <p className="text-center text-gray-600 text-[10px] mt-4 flex flex-wrap justify-center gap-3">
-                        <span className="inline-flex items-center gap-1 "><i className="fas fa-check-circle text-gray-500 text-[18px]"></i> AICTE Approved</span>
-                        <span className="inline-flex items-center gap-1 "><i className="fas fa-check-circle text-gray-500 text-[18px]"></i> Affiliated to MAKAUT University</span>
-                        <span className="inline-flex items-center gap-1 "><i className="fas fa-star text-gray-500 text-[18px]"></i> NAAC Accredited 'B+' Grade</span>
-                    </p>
+                    {/* Accreditations */}
+                    <div className="flex flex-wrap justify-center gap-4 mt-4 pt-4 text-xs">
+                        <span className="text-gray-500">AICTE Approved</span>
+                        <span className="text-gray-600">|</span>
+                        <span className="text-gray-500">Affiliated to MAKAUT University</span>
+                        <span className="text-gray-600">|</span>
+                        <span className="text-gray-500">NAAC 'B+' Grade Accredited</span>
+                    </div>
                 </div>
             </div>
 
-            {/* Back to Top Button - Premium */}
-            <button
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                onMouseEnter={() => setIsHovered(true)}
-                onMouseLeave={() => setIsHovered(false)}
-                className="fixed right-6 bottom-6 w-11 h-11 rounded-full bg-gray-800 text-white flex items-center justify-center transition-all duration-300 hover:bg-gray-700 shadow-lg z-40 group"
-            >
-                <i className={`fas fa-arrow-up text-sm transition-all duration-300 ${isHovered ? '-translate-y-1' : ''}`}></i>
-            </button>
-
-            <style>{`
-                @keyframes fadeIn {
-                    from {
-                        opacity: 0;
-                        transform: translateY(-10px);
-                    }
-                    to {
-                        opacity: 1;
-                        transform: translateY(0);
-                    }
-                }
-                .animate-fadeIn {
-                    animation: fadeIn 0.3s ease-out forwards;
-                }
-                
-                .glass-footer-section {
-                    background: rgba(255, 255, 255, 0.03);
-                    backdrop-filter: blur(10px);
-                    border: 1px solid rgba(255, 255, 255, 0.05);
-                }
-                
-                @keyframes pulse {
-                    0%, 100% {
-                        opacity: 0.3;
-                        transform: scale(1);
-                    }
-                    50% {
-                        opacity: 0.5;
-                        transform: scale(1.1);
-                    }
-                }
-                .animate-pulse {
-                    animation: pulse 4s ease-in-out infinite;
-                }
-                .delay-1000 {
-                    animation-delay: 2s;
-                }
-            `}</style>
+            {/* Back to Top Button */}
+            {showBackToTop && (
+                <button
+                    onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                    className="fixed right-6 bottom-6 w-11 h-11 rounded-full bg-amber-600 text-white flex items-center justify-center transition-all duration-300 hover:bg-amber-700 shadow-lg z-40 hover:-translate-y-1"
+                >
+                    <i className="fas fa-arrow-up text-sm"></i>
+                </button>
+            )}
         </footer>
-    )
-}
+    );
+};
 
-export default Footer
+export default Footer;
