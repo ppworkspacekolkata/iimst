@@ -35,8 +35,8 @@ const Footer = () => {
         { name: 'Home', path: '/' },
         { name: 'About Us', path: '/about' },
         { name: 'Placements', path: '/placements' },
+        { name: 'Fees Structure', path: '/fees-structure' },
         { name: 'Contact Us', path: '/contact' },
-        { name: 'Admissions', path: '/contact' },
     ];
 
     const programs = [
@@ -97,15 +97,37 @@ const Footer = () => {
 
                 {/* Footer Columns */}
                 <div className="grid md:grid-cols-4 gap-8 mb-10">
-                    {/* Brand Column */}
+                    {/* Brand Column with Logo */}
                     <div>
-                        <div className="mb-4">
+                        <div className="mb-4 flex items-center gap-3">
+                            {/* Logo Image */}
+                            <img
+                                src="/logo.png"
+                                alt="IIMST Logo"
+                                className="h-16 w-auto object-contain"
+                                loading="eager"      // ✅ যোগ করুন
+                                onError={(e) => {
+                                    e.target.style.display = 'none';
+                                    e.target.nextSibling.style.display = 'flex';
+                                }}
+                            />
+                            {/* Fallback Text Logo */}
+                            <div className="hidden flex-col items-start">
+                                <h2 className="text-2xl font-bold text-white">
+                                    IIMST <span className="text-amber-400">Kolkata</span>
+                                </h2>
+                                <div className="w-12 h-0.5 bg-amber-500 mt-2"></div>
+                            </div>
+                        </div>
+                        {/* Fallback Text Logo (if image fails) */}
+                        <div className="flex-col items-start hidden" id="footer-text-logo">
                             <h2 className="text-2xl font-bold text-white">
                                 IIMST <span className="text-amber-400">Kolkata</span>
                             </h2>
                             <div className="w-12 h-0.5 bg-amber-500 mt-2"></div>
                         </div>
-                        <p className="text-gray-400 text-sm leading-relaxed mb-4">
+
+                        <p className="text-gray-400 text-sm leading-relaxed mb-4 mt-3">
                             Shaping future leaders for a global tomorrow through quality education, innovation, and holistic development.
                         </p>
                         <p className="text-gray-500 text-xs mb-4">
@@ -117,7 +139,7 @@ const Footer = () => {
                                 <a
                                     key={idx}
                                     href={social.url}
-                                    className="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center hover:bg-amber-600 transition-all duration-300 hover:-translate-y-1"
+                                    className="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center transition-all duration-300 hover:-translate-y-1"
                                     style={{ backgroundColor: social.color }}
                                 >
                                     <i className={`${social.icon} text-sm text-white`}></i>
@@ -167,10 +189,10 @@ const Footer = () => {
                         <h4 className="text-white font-semibold mb-4">Contact Us</h4>
                         <ul className="space-y-3">
                             {contactInfo.map((info, idx) => (
-                                <li key={idx} className="flex gap-3">
-                                    <i className={`${info.icon} text-amber-500 text-sm mt-0.5`}></i>
+                                <li key={idx} className="flex gap-3 group">
+                                    <i className={`${info.icon} text-amber-500 text-sm mt-0.5 group-hover:text-amber-400 transition-colors`}></i>
                                     <div>
-                                        <p className="text-gray-300 text-sm">{info.text}</p>
+                                        <p className="text-gray-300 text-sm group-hover:text-white transition-colors">{info.text}</p>
                                         <p className="text-gray-500 text-xs">{info.detail}</p>
                                     </div>
                                 </li>

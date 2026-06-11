@@ -29,7 +29,7 @@ const Header = () => {
             ]
         },
         { path: '/placements', name: 'Placements' },
-        { path: '/fees-structure', name: 'Fees Structure' },  // ✅ নতুন মেনু যোগ করা হয়েছে
+        { path: '/fees-structure', name: 'Fees Structure' },
         {
             name: 'Resources',
             dropdown: true,
@@ -47,15 +47,26 @@ const Header = () => {
 
     return (
         <header className={`fixed top-0 w-full z-50 transition-all duration-500 ${isScrolled
-            ? 'bg-white/95 backdrop-blur-md shadow-md py-3'
-            : 'bg-white py-5'
+            ? 'bg-white/95 backdrop-blur-md shadow-md py-2'
+            : 'bg-white py-3'
             }`}>
             <nav className="container mx-auto px-4 md:px-8">
                 <div className="flex justify-between items-center">
-                    {/* Logo Section */}
-                    <Link to="/" className="group relative z-10">
-                        <div className="flex flex-col">
-                            <div className="text-2xl md:text-3xl font-bold tracking-tight">
+                    {/* Logo Section with Image */}
+                    <Link to="/" className="group relative z-10 flex items-center gap-3">
+                        {/* Logo Image */}
+                        <img
+                            src="/logo.png"
+                            alt="IIMST Logo"
+                            className="h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                            onError={(e) => {
+                                e.target.style.display = 'none';
+                                e.target.nextSibling.style.display = 'flex';
+                            }}
+                        />
+                        {/* Fallback Text Logo (if image fails to load) */}
+                        <div className="hidden flex-col items-start">
+                            <div className="text-xl md:text-2xl font-bold tracking-tight">
                                 <span className="text-amber-700">IIMST</span>
                                 <span className="text-gray-600"> Kolkata</span>
                             </div>
