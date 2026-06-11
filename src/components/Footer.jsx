@@ -47,9 +47,9 @@ const Footer = () => {
     ];
 
     const contactInfo = [
-        { icon: 'fas fa-map-marker-alt', text: 'Ghola, Sodepur', detail: 'Main Campus' },
-        { icon: 'fas fa-building', text: 'Newtown', detail: 'City Campus' },
-        { icon: 'fas fa-city', text: 'Moulali, Kolkata', detail: 'City Office' },
+
+        { icon: 'fas fa-building', text: 'Newtown', detail: 'Main Campus' },
+        { icon: 'fas fa-city', text: 'Moulali, Kolkata', detail: 'City Campus' },
         { icon: 'fas fa-phone-alt', text: '+91 9903460558', detail: '+91 9903489558' },
         { icon: 'fas fa-envelope', text: 'agpcfoundation@gmail.com', detail: 'www.iimstkolkata.edu.in' },
     ];
