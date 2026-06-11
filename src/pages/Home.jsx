@@ -192,126 +192,184 @@ const Home = () => {
         setLogoErrors(prev => ({ ...prev, [companyName]: true }));
     };
 
+
+    const heroSlides = [
+        {
+            image: "https://images.pexels.com/photos/207691/pexels-photo-207691.jpeg?auto=compress&cs=tinysrgb&w=1600",
+            title: "Shaping Future Leaders",
+            subtitle: "For A Global Tomorrow",
+            desc: "Empowering students with innovation, leadership and industry-ready skills."
+        },
+        {
+            image: "https://images.pexels.com/photos/267885/pexels-photo-267885.jpeg?auto=compress&cs=tinysrgb&w=1600",
+            title: "Industry Focused",
+            subtitle: "Management Education",
+            desc: "AICTE Approved programs designed to meet modern industry demands."
+        },
+        {
+            image: "https://images.pexels.com/photos/1595391/pexels-photo-1595391.jpeg?auto=compress&cs=tinysrgb&w=1600",
+            title: "100% Placement",
+            subtitle: "Career Excellence",
+            desc: "Top recruiters, industry exposure and career-focused learning."
+        }
+    ];
+    const [currentSlide, setCurrentSlide] = useState(0);
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setCurrentSlide((prev) =>
+                prev === heroSlides.length - 1 ? 0 : prev + 1
+            );
+        }, 5000);
+
+        return () => clearInterval(interval);
+    }, []);
+
+
+
+
+
+
+
     return (
         <div className="bg-white overflow-hidden">
             {/* Hero Section */}
-            <section ref={heroRef}
-                className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-slate-50 via-white to-slate-100">
-                <div className="absolute top-20 left-10 w-72 h-72 bg-amber-100/40 rounded-full blur-3xl animate-pulse"></div>
-                <div
-                    className="absolute bottom-20 right-10 w-60 h-60 bg-amber-50/30 rounded-full blur-3xl animate-pulse [animation-delay:3s]">
-                </div>
-                <div className="container mx-auto px-4 py-16 relative z-10">
-                    <div className="flex flex-col lg:flex-row items-center gap-12">
-                        {/* Left Content */}
-                        <div className="hero-left flex-1">
-                            <div
-                                className="hero-badge inline-flex items-center gap-2 bg-amber-50/80 backdrop-blur-sm px-4 py-2 rounded-full mb-5 border border-amber-200/50">
-                                <span className="relative flex h-2 w-2">
-                                    <span
-                                        className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-600 opacity-75"></span>
-                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-600"></span>
-                                </span>
-                                <span className="text-amber-800 text-xs font-medium tracking-wide">IIMST | Unit of AGPC
-                                    Foundation</span>
-                            </div>
-                            <h1
-                                className="hero-title text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 leading-tight mb-5">
-                                Shaping Future
-                                <span className="relative inline-block ml-2">
-                                    <span
-                                        className="absolute inset-0 bg-gradient-to-r from-amber-600 to-amber-500 blur-2xl opacity-30"></span>
-                                    <span
-                                        className="relative text-transparent bg-clip-text bg-gradient-to-r from-amber-700 to-amber-600">Leaders</span>
-                                </span>
-                                <br />
-                                <span>For A Global Tomorrow</span>
-                            </h1>
-                            <p className="hero-desc text-base md:text-lg text-slate-600 mb-6 leading-relaxed max-w-lg">
-                                At IIMST, we nurture talent, inspire innovation and equip students with the skills and knowledge
-                                to excel in a dynamic world.
-                                AICTE approved & MAKAUT affiliated with NAAC 'B+' Grade.
-                            </p>
-                            <div className="hero-buttons flex flex-wrap gap-4 mb-8">
-                                <Link to="/contact">
-                                    <button
-                                        className="group relative px-6 py-3 bg-amber-600 text-white rounded-xl font-semibold overflow-hidden shadow-lg hover:shadow-amber-200/50 transition-all duration-300">
-                                        <span className="relative flex items-center gap-2 z-10 text-sm">
-                                            Enroll Now! <i
-                                                className="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
-                                        </span>
-                                    </button>
-                                </Link>
-                                <Link to="/about">
-                                    <button
-                                        className="group px-6 py-3 border-2 border-amber-200 text-amber-700 rounded-xl font-semibold hover:bg-amber-600 hover:text-white hover:border-amber-600 transition-all duration-300 text-sm">
-                                        Explore Programs <i className="fas fa-play ml-2 text-xs"></i>
-                                    </button>
-                                </Link>
-                            </div>
-                            <div className="flex flex-wrap gap-3">
-                                <div
-                                    className="flex items-center gap-2 bg-white/80 backdrop-blur-sm px-3 py-1.5 rounded-full shadow-sm border border-slate-100">
-                                    <i className="fas fa-check-circle text-amber-600 text-xs"></i>
-                                    <span className="text-xs text-slate-700 font-medium">AICTE Approved</span>
-                                </div>
-                                <div
-                                    className="flex items-center gap-2 bg-white/80 backdrop-blur-sm px-3 py-1.5 rounded-full shadow-sm border border-slate-100">
-                                    <i className="fas fa-check-circle text-amber-600 text-xs"></i>
-                                    <span className="text-xs text-slate-700 font-medium">MAKAUT Affiliated</span>
-                                </div>
-                                <div
-                                    className="flex items-center gap-2 bg-white/80 backdrop-blur-sm px-3 py-1.5 rounded-full shadow-sm border border-slate-100">
-                                    <i className="fas fa-star text-amber-500 text-xs"></i>
-                                    <span className="text-xs text-slate-700 font-medium">NAAC B+ Grade</span>
-                                </div>
-                            </div>
+            <section
+                ref={heroRef}
+                className="relative h-[85vh] min-h-[650px] flex items-center overflow-hidden"
+            >
+                {/* Background Slides */}
+                {heroSlides.map((slide, index) => (
+                    <div
+                        key={index}
+                        className={`absolute inset-0 transition-opacity duration-1000 ${index === currentSlide ? "opacity-100" : "opacity-0"
+                            }`}
+                    >
+                        <img
+                            src={slide.image}
+                            alt={slide.title}
+                            className={`w-full h-full object-cover transition-transform duration-[7000ms] ease-linear ${index === currentSlide
+                                ? "scale-110"
+                                : "scale-100"
+                                }`}
+                        />
+
+                        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/65 to-black/50"></div>
+                    </div>
+                ))}
+
+                {/* Content */}
+                <div className="container mx-auto px-4 relative z-10 h-full flex items-center">
+
+                    <div
+                        key={currentSlide}
+                        className="max-w-4xl animate-[fadeIn_0.8s_ease]"
+                    >
+
+                        {/* Badge */}
+                        <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full mb-6 border border-white/20">
+                            <span className="relative flex h-2 w-2">
+                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                                <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-400"></span>
+                            </span>
+
+                            <span className="text-white text-sm font-medium">
+                                IIMST | Unit of AGPC Foundation
+                            </span>
                         </div>
 
-                        {/* Right Content */}
-                        <div className="hero-right flex-1 relative">
-                            <div className="relative max-w-md mx-auto lg:max-w-full">
-                                <div className="relative w-full max-w-[380px] md:max-w-[420px] lg:max-w-[480px] mx-auto">
-                                    <div className="group relative rounded-2xl overflow-hidden shadow-2xl">
-                                        <img src="https://images.pexels.com/photos/256490/pexels-photo-256490.jpeg?auto=compress&cs=tinysrgb&w=600"
-                                            alt="IIMST Campus"
-                                            className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" />
-                                        <div
-                                            className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent">
-                                        </div>
-                                    </div>
-                                    <div
-                                        className="absolute -bottom-6 left-4 right-4 bg-black/60 backdrop-blur-xl p-3 rounded-xl shadow-2xl border border-white/20">
-                                        <div className="flex justify-between items-center">
-                                            <div className="text-center flex-1">
-                                                <div className="text-lg font-bold text-white">{counters.students}+</div>
-                                                <div className="text-[10px] text-white/70">Students</div>
-                                            </div>
-                                            <div className="w-px h-8 bg-white/20"></div>
-                                            <div className="text-center flex-1">
-                                                <div className="text-lg font-bold text-white">{counters.placements}%</div>
-                                                <div className="text-[10px] text-white/70">Placement</div>
-                                            </div>
-                                            <div className="w-px h-8 bg-white/20"></div>
-                                            <div className="text-center flex-1">
-                                                <div className="text-lg font-bold text-white">{counters.recruiters}+</div>
-                                                <div className="text-[10px] text-white/70">Recruiters</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                        {/* Title */}
+                        <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white leading-[1.1] mb-6">
+                            {heroSlides[currentSlide].title}
+                            <br />
+
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-yellow-300">
+                                {heroSlides[currentSlide].subtitle}
+                            </span>
+                        </h1>
+
+                        {/* Description */}
+                        <p className="text-base md:text-xl text-white/85 max-w-2xl mb-10 leading-relaxed">
+                            {heroSlides[currentSlide].desc}
+                        </p>
+
+                        {/* Buttons */}
+                        <div className="flex flex-wrap gap-4 mb-10">
+
+                            <Link to="/contact">
+                                <button className="group px-8 py-4 bg-amber-500 hover:bg-amber-600 text-white rounded-xl font-semibold transition-all duration-300 shadow-xl hover:shadow-amber-500/40">
+                                    Enroll Now
+                                    <i className="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                                </button>
+                            </Link>
+
+                            <Link to="/about">
+                                <button className="px-8 py-4 border border-white/30 text-white rounded-xl hover:bg-white hover:text-slate-900 transition-all duration-300 backdrop-blur-md">
+                                    Explore Programs
+                                </button>
+                            </Link>
+
                         </div>
+
+                        {/* Stats */}
+                        <div className="grid grid-cols-3 gap-4 max-w-2xl">
+
+                            <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-4 text-center border border-white/20 shadow-xl">
+                                <h3 className="text-3xl font-bold text-white">
+                                    {counters.students}+
+                                </h3>
+                                <p className="text-white/70 text-sm">
+                                    Students
+                                </p>
+                            </div>
+
+                            <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-4 text-center border border-white/20 shadow-xl">
+                                <h3 className="text-3xl font-bold text-white">
+                                    {counters.placements}%
+                                </h3>
+                                <p className="text-white/70 text-sm">
+                                    Placement
+                                </p>
+                            </div>
+
+                            <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-4 text-center border border-white/20 shadow-xl">
+                                <h3 className="text-3xl font-bold text-white">
+                                    {counters.recruiters}+
+                                </h3>
+                                <p className="text-white/70 text-sm">
+                                    Recruiters
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {/* Scroll Indicator */}
+                <div className="absolute bottom-24 left-1/2 -translate-x-1/2 z-20 hidden md:block">
+                    <div className="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center">
+                        <div className="w-1 h-3 bg-white rounded-full mt-2 animate-bounce"></div>
                     </div>
                 </div>
-                <div className="absolute bottom-0 left-0 w-full overflow-hidden">
-                    <svg className="relative block w-full h-10" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"
-                        preserveAspectRatio="none">
-                        <path
-                            d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
-                            className="fill-white"></path>
-                    </svg>
+
+                {/* Slider Dots */}
+                <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-3 z-20">
+
+                    {heroSlides.map((_, index) => (
+                        <button
+                            key={index}
+                            onClick={() => setCurrentSlide(index)}
+                            className={`transition-all duration-300 rounded-full ${currentSlide === index
+                                ? "w-10 h-3 bg-amber-500"
+                                : "w-3 h-3 bg-white/50 hover:bg-white"
+                                }`}
+                        />
+                    ))}
+
                 </div>
+
             </section>
 
             {/* Stats Section */}

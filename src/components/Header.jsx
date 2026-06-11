@@ -29,6 +29,7 @@ const Header = () => {
             ]
         },
         { path: '/placements', name: 'Placements' },
+        { path: '/fees-structure', name: 'Fees Structure' },  // ✅ নতুন মেনু যোগ করা হয়েছে
         {
             name: 'Resources',
             dropdown: true,
@@ -130,7 +131,7 @@ const Header = () => {
                             <button className="ml-4 px-6 py-2.5 bg-amber-600 text-white rounded-lg text-sm font-semibold transition-all duration-300 hover:bg-amber-700 hover:shadow-lg transform hover:-translate-y-0.5">
                                 Apply Now
                                 <svg className="inline-block ml-2 w-3 h-3 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7-7" />
                                 </svg>
                             </button>
                         </Link>
@@ -150,7 +151,7 @@ const Header = () => {
                 </div>
 
                 {/* Mobile Menu */}
-                <div className={`lg:hidden transition-all duration-500 overflow-hidden ${isMobileMenuOpen ? 'max-h-[600px] opacity-100 mt-6' : 'max-h-0 opacity-0'}`}>
+                <div className={`lg:hidden transition-all duration-500 overflow-hidden ${isMobileMenuOpen ? 'max-h-[700px] opacity-100 mt-6' : 'max-h-0 opacity-0'}`}>
                     <div className="space-y-1 pb-5 bg-white rounded-xl shadow-lg border border-gray-100 p-4">
                         {navLinks.map((link, idx) => (
                             <div key={idx}>

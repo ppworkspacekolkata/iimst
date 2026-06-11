@@ -11,6 +11,7 @@ import Placements from './pages/Placements'
 import Specializations from './pages/Specializations'
 import Alumni from './pages/Alumni'
 import Contact from './pages/Contact'
+import FeesStructure from './pages/Fees-Structure'
 
 function App() {
   return (
@@ -30,6 +31,7 @@ function App() {
             <Route path="/specializations" element={<Specializations />} />
             <Route path="/alumni" element={<Alumni />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/fees-structure" element={<FeesStructure />} />
           </Routes>
         </main>
         <Footer />
